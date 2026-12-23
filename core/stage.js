@@ -9,10 +9,14 @@ export function stage(canvas, { fov = 32, shadow = true, alpha = true } = {}) {
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(fov, 1, .1, 400), st = { r, scene, cam, T, w: 1, h: 1, onSize: null, frame: null };
   const size = () => { const b = canvas.parentElement.getBoundingClientRect(); st.w = Math.max(1, b.width); st.h = Math.max(1, b.height); r.setSize(st.w, st.h, false); cam.aspect = st.w / st.h; cam.updateProjectionMatrix(); st.onSize?.(); };
   new ResizeObserver(size).observe(canvas.parentElement);
-  let seen = true, last = 0, t = 0, ema = 16, n = 0, dpr = Math.min(devicePixelRatio, 1.75); new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; }).observe(canvas);
-  st.run = f => { st.frame = f; size(); r.setAnimationLoop(now => { const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; if (!seen || document.hidden) return;
-    // slow phone: drop the resolution a step at a time until it is smooth
-    if (++n > 25) { ema += (dt * 1000 - ema) * .08; if (ema > 23 && dpr > .85) { dpr = Math.max(.85, dpr * .8); r.setPixelRatio(dpr); size(); ema = 16; n = 0; } } t += dt; st.frame(t, dt); r.render(scene, cam); st.after?.(); }); };
+  let seen = true, last = 0, prev = 0, t = 0, ema = 16, n = -20, gap = 0, dpr = Math.min(devicePixelRatio, 1.75); new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; }).observe(canvas);
+  // Busy or old machine: lower the resolution step by step, then draw fewer frames, so taps and scrolling stay quick.
+  const ease = ms => { ema += (Math.min(ms, 250) - ema) * .12; if (++n < 12 || ema < 24) return; n = 0; ema = 16;
+    if (dpr > .7) { dpr = Math.max(.7, dpr * .75); r.setPixelRatio(dpr); size(); } else if (gap < 120) gap = gap ? gap * 1.6 : 45; canvas.dataset.quality = `${dpr.toFixed(2)}/${Math.round(gap)}`; };
+  st.run = f => { st.frame = f; size(); r.setAnimationLoop(now => { const ms = now - prev; prev = now; if (!seen || document.hidden) { last = now; n = Math.min(n, 0); return; }
+    if (ms < 1000) ease(ms); if (now - last < gap) return;
+    let dt = Math.min(.2, (now - last) / 1000 || .016); last = now; const k = Math.ceil(dt / .05); dt /= k; for (let i = 0; i < k; i++) { t += dt; st.frame(t, dt); }
+    r.render(scene, cam); st.after?.(); }); };
   // canvas pixel position of a 3D point
   const v = new T.Vector3(); st.at = p => { v.copy(p).project(cam); return [(v.x + 1) / 2 * st.w, (1 - v.y) / 2 * st.h]; };
   return st;
