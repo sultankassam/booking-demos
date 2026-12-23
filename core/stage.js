@@ -11,8 +11,11 @@ export function stage(canvas, { fov = 32, shadow = true, alpha = true } = {}) {
   new ResizeObserver(size).observe(canvas.parentElement);
   let seen = true, last = 0, prev = 0, t = 0, ema = 16, n = -20, gap = 0, dpr = Math.min(devicePixelRatio, 1.75); new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; }).observe(canvas);
   // Busy or old machine: lower the resolution step by step, then draw fewer frames, so taps and scrolling stay quick.
-  const ease = ms => { ema += (Math.min(ms, 250) - ema) * .12; if (++n < 12 || ema < 24) return; n = 0; ema = 16;
-    if (dpr > .7) { dpr = Math.max(.7, dpr * .75); r.setPixelRatio(dpr); size(); } else if (gap < 120) gap = gap ? gap * 1.6 : 45; canvas.dataset.quality = `${dpr.toFixed(2)}/${Math.round(gap)}`; };
+  // It climbs back when the machine is free again, and waits longer each time a climb turns out to be too much.
+  const best = dpr; let good = 0, wait = 90; const setQ = (d, g) => { if (d !== dpr) { dpr = d; r.setPixelRatio(d); size(); } gap = g; n = 0; ema = 16; good = 0; canvas.dataset.quality = `${d.toFixed(2)}/${Math.round(g)}`; };
+  const ease = ms => { ema += (Math.min(ms, 250) - ema) * .12; if (++n < 12) return;
+    if (ema > 24) { if (n < 60 && wait < 1400) wait *= 1.6; dpr > .7 ? setQ(Math.max(.7, dpr * .75), gap) : gap < 70 && setQ(dpr, gap ? 80 : 45); }
+    else if (ema < 19 && (gap || dpr < best) && ++good > wait) gap ? setQ(dpr, gap > 50 ? 45 : 0) : setQ(Math.min(best, dpr / .75), 0); };
   st.run = f => { st.frame = f; size(); r.setAnimationLoop(now => { const ms = now - prev; prev = now; if (!seen || document.hidden) { last = now; n = Math.min(n, 0); return; }
     if (ms < 1000) ease(ms); if (now - last < gap) return;
     let dt = Math.min(.2, (now - last) / 1000 || .016); last = now; const k = Math.ceil(dt / .05); dt /= k; for (let i = 0; i < k; i++) { t += dt; st.frame(t, dt); }
