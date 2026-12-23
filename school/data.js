@@ -1,0 +1,16 @@
+import { store, today, add, dow, code } from '../core/core.js';
+export const BIZ = 'Mti Mdogo Kindergarten', CLS = ['Playgroup', 'PP1', 'PP2'], PLACE = 3000, VT = ['09:00', '10:30', '14:00'];
+export const TERM = () => { const d = new Date(), y = d.getFullYear(), m = d.getMonth(); return m > 10 ? `Term 1, ${y + 1}` : m < 4 ? `Term 1, ${y}` : m < 8 ? `Term 2, ${y}` : `Term 3, ${y}`; };
+const seed = () => { const K = (t, name, cls, parent, paid, lunch, bus) => ({ ref: 'MM' + t, name, cls, parent, phone: 'Sample parent', lunch, bus, paid, pays: paid ? [{ code: 'DEMO' + t, amount: paid, at: add(today(), -(+t % 9)), how: 'M-Pesa' }] : [], status: 'in', sample: true });
+  return { fees: { Playgroup: 24000, PP1: 28000, PP2: 31000, lunch: 6500, bus: 9000 }, kids: [K('301', 'Zuri Kamau', 'PP1', 'Njeri Kamau', 12000, true, false), K('302', 'Idris Hassan', 'PP1', 'Maryam Hassan', 43500, true, true), K('303', 'Tumaini Otieno', 'PP2', 'George Otieno', 0, true, false), K('304', 'Leila Noor', 'Playgroup', 'Sahra Noor', 24000, false, false), K('305', 'Jabali Mwangi', 'PP2', 'Ruth Mwangi', 20000, true, true), K('306', 'Aisha Omar', 'Playgroup', 'Omar Ali', 10000, true, false), K('307', 'Neema Wafula', 'PP1', 'Alice Wafula', 0, false, true), K('308', 'Rohan Patel', 'PP2', 'Kavita Patel', 37500, true, false)],
+    visits: [{ ref: 'MV401', name: 'Susan Muthoni', phone: 'Sample parent', child: 'Turns 3 in March', date: vdays(3)[0], time: '10:30', sample: true }, { ref: 'MV402', name: 'Abdi Warsame', phone: 'Sample parent', child: '4 years old', date: vdays(3)[1], time: '09:00', sample: true }] }; };
+export function vdays(n) { const o = []; for (let d = add(today(), 1); o.length < n; d = add(d, 1)) if (dow(d) > 0 && dow(d) < 6) o.push(d); return o; }
+const keep = (o, n) => { n.kids = [...o.kids.filter(k => !k.sample), ...n.kids]; const v = o.visits.filter(v => !v.sample && v.date >= today()); n.visits = [...v, ...n.visits.filter(x => !v.some(y => y.date === x.date && y.time === x.time))]; n.fees = o.fees; return n; };
+export const db = store('school', seed, keep);
+export const kid = (s, r) => s.kids.find(k => k.ref === r);
+export const lines = (s, k) => [['School fees', s.fees[k.cls]], ...(k.lunch ? [['Lunch and snacks', s.fees.lunch]] : []), ...(k.bus ? [['School van', s.fees.bus]] : [])];
+export const total = (s, k) => lines(s, k).reduce((a, l) => a + l[1], 0), owes = (s, k) => Math.max(0, total(s, k) - k.paid);
+export const slotFree = (s, d, t) => !s.visits.some(v => v.date === d && v.time === t);
+export const newRef = p => p + code(5);
+export function admit(o) { if (!o || typeof o !== 'object') return null; const str = (v, n) => String(v ?? '').slice(0, n), ref = str(o.r, 12); if (!/^MM[A-Z0-9]{3,8}$/.test(ref) || !CLS.includes(o.k)) return null; if (kid(db.get(), ref)) return ref; const paid = Math.min(200000, Math.max(0, +o.p || 0)); db.set(s => s.kids.unshift({ ref, name: str(o.n, 60), cls: o.k, parent: str(o.a, 60), phone: str(o.h, 20), lunch: !!o.l, bus: !!o.b, paid, pays: paid ? [{ code: str(o.c, 14), amount: paid, at: today(), how: 'M-Pesa' }] : [], status: o.s === 'in' ? 'in' : 'new' })); return ref; }
+export const small = k => ({ r: k.ref, n: k.name, k: k.cls, a: k.parent, h: k.phone, l: +k.lunch, b: +k.bus, p: k.paid, c: k.pays.at(-1)?.code, s: k.status });
