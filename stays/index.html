@@ -1,10 +1,57 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Taa Apartments, South C (demo)</title><meta property="og:title" content="Taa Apartments (demo)"><meta property="og:description" content="See which flats are free tonight and book one."><meta property="og:image" content="https://sultankassam.github.io/booking-demos/img/hub/stays.jpg"><meta name="description" content="Demo booking site for short stays: pick dates, see which flats are free, pay a deposit."><meta name="theme-color" content="#1b2140">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2140'/%3E%3Cpath d='M8 7h7v8H8zm9 0h7v8h-7zM8 17h7v8H8z' fill='%23ffc25c'/%3E%3C/svg%3E"><link rel="preload" href="../fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../core/core.css"><link rel="stylesheet" href="stays.css"><script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script></head><body>
-<section class="hero"><canvas id="c" aria-hidden="true"></canvas><div id="tags"></div>
-<header class="top"><a class="logo" href="#">Taa</a><nav><a href="#flats">Flats</a><a href="#stay">Your stay</a><button data-a="mine">My booking</button></nav></header>
-<div class="say"><h1 id="head"></h1><p id="under"></p></div>
-<div class="when"><button data-a="dates" class="d"><small>Arrive</small><b id="d1"></b></button><button data-a="dates" class="d"><small>Leave</small><b id="d2"></b></button><div class="d g"><small>Guests</small><span><button data-a="less" aria-label="Fewer guests">−</button><b id="gs" aria-live="polite"></b><button data-a="more" aria-label="More guests">+</button></span></div><button class="btn" data-a="see">See free flats</button></div></section>
-<main><section id="flats" class="wrap"><h2 id="fh"></h2><div class="grid" id="grid"></div></section>
-<section id="stay" class="stay"><img src="../img/stays/city-night.jpg" alt="Nairobi at night, city lights under a dark blue sky" loading="lazy"><div class="wrap"><h2>What your stay is like</h2><dl><div><dt>Arrive from 2pm</dt><dd>The caretaker meets you at the gate with the keys. Tell us if you'll be late.</dd></div><div><dt>Leave by 10am</dt><dd>Need longer? Ask the night before. If nobody is coming in, stay till noon.</dd></div><div><dt>Power and water</dt><dd>Backup power for lights and Wi-Fi, and two tanks on the roof.</dd></div><div><dt>Change of plans</dt><dd>Cancel two days before you arrive and the deposit comes back to you.</dd></div></dl></div></section></main>
-<footer class="wrap"><b class="logo">Taa</b><p>Six flats off Muhoho Avenue, South C, Nairobi. Taa means lamp.</p></footer>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Taa Apartments — Furnished flats in South C, Nairobi</title><meta property="og:title" content="Taa Apartments, South C"><meta property="og:description" content="Six quiet furnished flats in South C. Check dates and book direct with M-Pesa."><meta property="og:image" content="https://sultankassam.github.io/booking-demos/img/hub/stays.jpg"><meta name="description" content="Short-stay furnished apartments off Muhoho Avenue, South C, Nairobi."><meta name="theme-color" content="#161513">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1917'/%3E%3Cpath d='M9 10h14v3h-5.5v10h-3V13H9z' fill='%23f7f5f0'/%3E%3C/svg%3E"><link rel="preload" href="../fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../core/core.css"><link rel="stylesheet" href="stays.css"></head><body>
+<section class="hero">
+  <img class="hero-bg" src="../img/stays/3b-living.jpg" alt="Top-floor loft living room at Taa Apartments overlooking Nairobi at dusk">
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <header class="top">
+    <a class="logo" href="#">Taa<span>Apartments · South C</span></a>
+    <nav><a href="#flats">Flats</a><a href="#stay">Stay info</a><button data-a="mine">My booking</button></nav>
+  </header>
+  <div class="hero-body wrap">
+    <div class="say">
+      <p class="eyebrow">Off Muhoho Avenue · Nairobi</p>
+      <h1 id="head">Six quiet flats in South C.</h1>
+      <p id="under"></p>
+    </div>
+    <div class="when">
+      <button data-a="dates" class="d"><small>Check-in</small><b id="d1"></b></button>
+      <button data-a="dates" class="d"><small>Check-out</small><b id="d2"></b></button>
+      <div class="d g"><small>Guests</small><span><button data-a="less" aria-label="Fewer guests">−</button><b id="gs" aria-live="polite"></b><button data-a="more" aria-label="More guests">+</button></span></div>
+      <button class="btn" data-a="see">Check availability</button>
+    </div>
+  </div>
+</section>
+<div class="trust-bar"><div class="wrap trust-row">
+  <span><b>Direct rates</b> · no booking fee</span>
+  <span><b>M-Pesa deposit</b> · 30% holds your dates</span>
+  <span><b>Backup power</b> · lights &amp; Wi-Fi</span>
+  <span><b>Free parking</b> · caretaker at the gate</span>
+</div></div>
+<main>
+  <section id="flats" class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker">Our flats</p><h2 id="fh"></h2></div>
+      <button class="btn alt small" data-a="dates">Change dates</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="stay" class="stay">
+    <img src="../img/stays/city-night.jpg" alt="Nairobi skyline at blue hour" loading="lazy">
+    <div class="stay-scrim" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="kicker light">Before you arrive</p>
+      <h2>What your stay is like</h2>
+      <dl>
+        <div><dt>Check-in from 2:00 pm</dt><dd>The caretaker meets you at the gate with the keys. Send a quick note if your flight lands late.</dd></div>
+        <div><dt>Check-out by 10:00 am</dt><dd>Need a couple more hours? Message the evening before — if nobody is checking in, stay till noon.</dd></div>
+        <div><dt>Power and water</dt><dd>Inverter backup covers lights and Wi-Fi through outages, plus two rooftop water tanks.</dd></div>
+        <div><dt>Flexible cancellation</dt><dd>Cancel at least two days before check-in and your deposit comes straight back to M-Pesa.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot-site">
+  <b class="logo">Taa<span>Apartments</span></b>
+  <p>Off Muhoho Avenue, South C, Nairobi · 15 min from JKIA and CBD. <i>Taa</i> means lamp.</p>
+</footer>
 <script src="../vendor/qrcode.js"></script><script type="module" src="app.js"></script></body></html>

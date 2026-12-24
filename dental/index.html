@@ -1,10 +1,72 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Meno Dental, South C (demo)</title><meta property="og:title" content="Meno Dental (demo)"><meta property="og:description" content="Tap the tooth that hurts and book."><meta property="og:image" content="https://sultankassam.github.io/booking-demos/img/hub/dental.jpg"><meta name="description" content="Demo site for a dentist: tap the tooth that hurts, pick a time, pay the booking fee."><meta name="theme-color" content="#ffb0bf">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234b0d1f'/%3E%3Cpath d='M8 12c0-5 4-6 8-4 4-2 8-1 8 4 0 4-2 5-2 9 0 3-3 4-4 0l-2-4-2 4c-1 4-4 3-4 0 0-4-2-5-2-9z' fill='%23fff'/%3E%3C/svg%3E"><link rel="preload" href="../fonts/rethink-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../core/core.css"><link rel="stylesheet" href="dental.css"><script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script></head><body>
-<section class="hero"><canvas id="c" aria-hidden="true"></canvas><header class="top"><a class="logo" href="#">Meno</a><nav><a href="#care">What we do</a><a href="#nerves">Nervous?</a><button data-a="mine">My visit</button></nav></header>
-<div class="say"><h1>Tap the tooth that hurts.</h1><p>Your dentist sees it marked before you sit down.</p></div>
-<div class="bar"><div><b id="which" role="status"></b><label class="alt">or choose from a list<select id="sel"></select></label></div><div class="row"><button class="btn alt" data-a="clear" id="clr" hidden>Clear</button><button class="btn" data-a="go" id="go"></button></div></div></section>
-<main><section id="care" class="wrap care"><h2>What brings you in?</h2><div id="kinds"></div><p class="dim">Prices are for the visit itself. If you need treatment, the dentist tells you the cost before starting. The KSh 500 booking fee comes off your bill.</p></section>
-<section id="nerves" class="nerves"><img src="../img/dental/mirror.jpg" alt="A patient in the dentist's chair smiling at her teeth in a mirror" loading="lazy"><div><h2>Nervous? Say so.</h2><p>Tick “I get nervous” when you book. We give you a longer slot, explain every step first, and stop the moment you raise your hand.</p><button class="btn" data-a="clean">Book a gentle check-up</button></div></section>
-<section class="wrap faces"><img src="../img/dental/smile.jpg" alt="A woman in a dark headwrap with a wide smile" loading="lazy"><div><h2>Go home smiling</h2><ul><li>Open Monday to Saturday, 8:30 to 5</li><li>Move or cancel on your phone up to the day before</li><li>Pay the balance by M-Pesa after your visit</li></ul><p class="urgent"><b>Face swelling, trouble breathing or bleeding that won't stop?</b> Don't wait for a booking. Go to the nearest hospital now.</p></div></section></main>
-<footer class="wrap"><span class="logo">Meno</span><p>South C, Nairobi. Meno means teeth.</p></footer>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Meno Dental — South C, Nairobi</title><meta property="og:title" content="Meno Dental, South C"><meta property="og:description" content="Tap the tooth that hurts and book an appointment online."><meta property="og:image" content="https://sultankassam.github.io/booking-demos/img/hub/dental.jpg"><meta name="description" content="Friendly dental clinic in South C, Nairobi. Mark the tooth that hurts, choose a dentist and book online."><meta name="theme-color" content="#3a1522">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233a1522'/%3E%3Cpath d='M9 12c0-4 3.5-5 7-3.2 3.5-1.8 7-.8 7 3.2 0 3.5-1.6 4.6-1.8 8-.2 2.6-2.5 3.4-3.3.2L16 16.5l-1.9 3.7c-.8 3.2-3.1 2.4-3.3-.2C10.6 16.6 9 15.5 9 12z' fill='%23fcf9f9'/%3E%3C/svg%3E"><link rel="preload" href="../fonts/rethink-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../core/core.css"><link rel="stylesheet" href="dental.css"></head><body>
+<header class="top wrap">
+  <a class="logo" href="#">Meno<span>Dental Clinic · South C</span></a>
+  <nav><a href="#care">Services</a><a href="#nerves">Nervous?</a><button data-a="mine">My visit</button></nav>
+</header>
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="eyebrow">Dr Mwende &amp; Dr Salim · Mon–Sat, 08:30–17:00</p>
+    <h1>Gentle dental care, booked in a minute.</h1>
+    <p class="sub">Tap the tooth that hurts on the chart, or book a routine check-up. Your dentist sees your note before you sit down.</p>
+    <div class="bar">
+      <div class="sel-info">
+        <b id="which" role="status">Nothing marked yet</b>
+        <label class="alt">or pick from list <select id="sel"></select></label>
+      </div>
+      <div class="row">
+        <button class="btn alt small" data-a="clear" id="clr" hidden>Clear</button>
+        <button class="btn" data-a="go" id="go"></button>
+      </div>
+    </div>
+    <p class="meta-line">KSh 500 booking fee comes straight off your final bill.</p>
+  </div>
+  <div class="chart-card">
+    <div class="chart-head">
+      <b>Interactive tooth chart</b>
+      <span>Tap any tooth to mark</span>
+    </div>
+    <div id="tooth-ui"></div>
+    <div class="chart-foot">
+      <span><i class="dot"></i>Normal</span>
+      <span><i class="dot mark"></i>Marked for dentist</span>
+    </div>
+  </div>
+</section>
+<main>
+  <section id="care" class="care-band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">Services &amp; fees</p><h2>What brings you in?</h2></div>
+        <p class="dim">Consultation fees below. If treatment is needed, your dentist confirms the exact cost before starting.</p>
+      </div>
+      <div id="kinds"></div>
+    </div>
+  </section>
+  <section id="nerves" class="nerves">
+    <div class="wrap nerves-grid">
+      <img src="../img/dental/patient.jpg" alt="Smiling patient sitting comfortably in the dentist's chair" loading="lazy">
+      <div class="nerves-copy">
+        <p class="kicker light">Calm appointments</p>
+        <h2>Nervous about dentists? Say so.</h2>
+        <p>Tick “I get nervous” when you book. We add 15 minutes at no extra cost, explain every step first, and pause the moment you raise your hand.</p>
+        <button class="btn" data-a="clean">Book a gentle check-up</button>
+      </div>
+    </div>
+  </section>
+  <section class="wrap faces">
+    <img src="../img/dental/laugh.jpg" alt="Woman smiling warmly in natural daylight" loading="lazy">
+    <div>
+      <p class="kicker">Clinic info</p>
+      <h2>Go home smiling</h2>
+      <ul>
+        <li><b>Hours</b><span>Monday to Saturday, 8:30 am to 5:00 pm</span></li>
+        <li><b>Rescheduling</b><span>Move or cancel online up to the day before</span></li>
+        <li><b>Balance</b><span>Pay cleanly by M-Pesa after your appointment</span></li>
+      </ul>
+      <div class="urgent"><b>Face swelling, trouble breathing, or bleeding that won't stop?</b> Don't wait for a booking — go straight to the nearest hospital.</div>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot-site"><span class="logo">Meno</span><p>South C, Nairobi · Monday to Saturday, 08:30–17:00. <i>Meno</i> means teeth.</p></footer>
 <script src="../vendor/qrcode.js"></script><script type="module" src="app.js"></script></body></html>

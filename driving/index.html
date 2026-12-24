@@ -1,10 +1,60 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Songa Driving School, South C (demo)</title><meta property="og:title" content="Songa Driving School (demo)"><meta property="og:description" content="Enrol, pay in parts and pick your lessons."><meta property="og:image" content="https://sultankassam.github.io/booking-demos/img/hub/driving.jpg"><meta name="description" content="Demo site for a driving school: enrol, pay in parts, book lessons, practise road signs."><meta name="theme-color" content="#ffcc00">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M9 5h6v17h9v6H9z' fill='%23d3141f'/%3E%3C/svg%3E"><link rel="preload" href="../fonts/overpass.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../core/core.css"><link rel="stylesheet" href="driving.css"><script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script></head><body>
-<section class="hero"><canvas id="c" aria-hidden="true"></canvas><header class="top"><a class="logo" href="#"><i>L</i>Songa</a><nav><a href="#courses">Courses</a><a href="#signs">Practise signs</a><button data-a="me">My lessons</button></nav></header>
-<div class="say"><div><h1>Learn to drive. Start right here.</h1><a class="btn" href="#courses">Choose a course</a></div></div>
-<div class="dash"><p id="msg" role="status"></p><div class="ctl"><div class="spd" aria-hidden="true"><b id="kmh">0</b><small>km/h</small></div><button id="gas"><span>Hold to drive</span></button></div></div></section>
-<main><section id="courses" class="wrap"><h2>Pick what you want to drive</h2><div class="plates" id="plates"></div><p class="after">Pay it all at once, or in three parts. Each part opens up the next third of your lessons.</p></section>
-<section class="how"><img src="../img/driving/yellow-car.jpg" alt="A learner in a yellow car reaching out to set the side mirror" loading="lazy"><div><h2>From first gear to test day</h2><ol><li><b>Enrol on your phone</b><span>Pay with M-Pesa. Your student card arrives straight away.</span></li><li><b>Pick your own lesson times</b><span>Monday to Saturday, 8am to 6pm. Choose the instructor you like.</span></li><li><b>Move a lesson when life happens</b><span>Up to the day before, without calling anyone.</span></li><li><b>Go for your test</b><span>We book it with you once your instructor says you're ready.</span></li></ol></div></section>
-<section id="signs" class="quiz"><div class="wrap" id="quiz"></div></section></main>
-<footer class="wrap"><a class="logo" href="#"><i>L</i>Songa</a><p>South C, Nairobi. Songa means move forward.</p></footer>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Songa Driving School — South C, Nairobi</title><meta property="og:title" content="Songa Driving School, South C"><meta property="og:description" content="Enrol, pay in three parts and pick your own lesson times."><meta property="og:image" content="https://sultankassam.github.io/booking-demos/img/hub/driving.jpg"><meta name="description" content="Driving lessons in South C, Nairobi: manual, automatic, motorbike and refresher courses."><meta name="theme-color" content="#14181c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23fff' stroke='%2314181c' stroke-width='2'/%3E%3Cpath d='M10 6h5v15h8v5H10z' fill='%23b91c1c'/%3E%3C/svg%3E"><link rel="preload" href="../fonts/overpass.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../core/core.css"><link rel="stylesheet" href="driving.css"></head><body>
+<header class="top wrap">
+  <a class="logo" href="#"><i>L</i>Songa<span>Driving School</span></a>
+  <nav><a href="#courses">Courses</a><a href="#signs">Road signs</a><button data-a="me">My lessons</button></nav>
+</header>
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="eyebrow">South C, Nairobi · Mon–Sat, 08:00–18:00</p>
+    <h1>Learn to drive properly in Nairobi.</h1>
+    <p class="sub">Manual, automatic, motorbike and refresher courses. Pay in three instalments and book lesson slots straight from your phone.</p>
+    <div class="row hero-cta">
+      <a class="btn" href="#courses">View courses</a>
+      <a class="btn alt" href="#signs">Practise road signs</a>
+    </div>
+    <dl class="facts">
+      <div><dt>3 parts</dt><dd>Pay as you learn</dd></div>
+      <div><dt>3 instructors</dt><dd>Pick who suits you</dd></div>
+      <div><dt>Free moves</dt><dd>Up to the day before</dd></div>
+    </dl>
+  </div>
+  <div class="hero-media">
+    <img src="../img/driving/instructor-1.jpg" alt="Driving instructor smiling behind the steering wheel during a lesson">
+    <div class="hero-badge"><b>Lessons open automatically</b><span>Each M-Pesa payment unlocks the next third of your lessons.</span></div>
+  </div>
+</section>
+<main>
+  <section id="courses" class="courses-band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">Tuition</p><h2>Choose what you want to drive</h2></div>
+        <p class="dim">Pay in full or split any course into three M-Pesa instalments — no credit, no chasing receipts.</p>
+      </div>
+      <div class="plates" id="plates"></div>
+    </div>
+  </section>
+  <section class="wrap team">
+    <p class="kicker">Instructors &amp; cars</p>
+    <h2>Learn with the same instructor</h2>
+    <div class="inst-grid" id="inst"></div>
+  </section>
+  <section class="how">
+    <div class="wrap how-grid">
+      <div class="how-img"><img src="../img/driving/happy.jpg" alt="Smiling learner sitting inside the car window before a driving lesson" loading="lazy"></div>
+      <div class="how-copy">
+        <p class="kicker">How it works</p>
+        <h2>From first gear to test day</h2>
+        <ol>
+          <li><b>Enrol on your phone</b><span>Pay your first instalment by M-Pesa. Your student card and QR code arrive immediately.</span></li>
+          <li><b>Pick your own lesson times</b><span>Monday to Saturday, 8:00 am to 6:00 pm. Choose your preferred instructor.</span></li>
+          <li><b>Move a lesson when life happens</b><span>Reschedule up to the day before online — no need to call the office.</span></li>
+          <li><b>Book your road test</b><span>We register you once your instructor confirms you're confident on the road.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section id="signs" class="quiz"><div class="wrap" id="quiz"></div></section>
+</main>
+<footer class="wrap foot-site"><a class="logo" href="#"><i>L</i>Songa</a><p>South C, Nairobi · Monday to Saturday, 08:00–18:00. <i>Songa</i> means move forward.</p></footer>
 <script src="../vendor/qrcode.js"></script><script type="module" src="app.js"></script></body></html>
